@@ -24,6 +24,18 @@ function App() {
   const publications = [
     {
       title:
+        'geoai-datacubes: AI-ready multi-mission satellite data cubes for Earth-observation machine learning',
+      authors: 'Moortgat, J., Jain, B., Radhakrishnan, A., Roy Chowdhury, S., & Hsu, H.-J.',
+      journal: 'Journal of Open Source Software',
+      year: 2026,
+      volume: '11(127), 11034',
+      doi: 'https://doi.org/10.21105/joss.11034',
+      status: 'published',
+      code: 'https://github.com/buckai-observatory/geoai-datacubes',
+      label: 'J4',
+    },
+    {
+      title:
         'From local training to large-scale mapping: A comparative assessment of machine learning and deep learning for transferable satellite-derived bathymetry',
       authors: 'Hsu, H.-J., & Moortgat, J.',
       journal: 'Remote Sensing',
@@ -61,28 +73,16 @@ function App() {
     },
     {
       title:
-        'geoai-datacubes: AI-ready multi-mission satellite data cubes for Earth-observation machine learning',
-      authors: 'Moortgat, J., Jain, B., Radhakrishnan, A., Roy Chowdhury, S., & Hsu, H.-J.',
-      journal: 'Journal of Open Source Software',
-      year: 2026,
-      volume: '',
-      doi: 'https://doi.org/10.5281/zenodo.20829119',
-      status: 'under-review',
-      code: 'https://github.com/buckai-observatory/geoai-datacubes',
-      label: 'R2',
-    },
-    {
-      title:
         'Seeing beneath the surface: A loss function ablation study for depth-aware shallow-water bathymetry',
       authors: 'Hsu, H.-J., & Moortgat, J.',
       journal:
         'Int. Archives of Photogrammetry, Remote Sensing & Spatial Information Sciences (45th EARSeL Symposium)',
       year: 2026,
-      volume: '',
-      doi: '',
-      status: 'under-review',
+      volume: 'L-M-1-2026, 257-262',
+      doi: 'https://doi.org/10.5194/isprs-archives-L-M-1-2026-257-2026',
+      status: 'conference',
       code: '',
-      label: 'R1',
+      label: 'P2',
     },
     {
       title: 'From bands to depth: Understanding bathymetry decisions on Sentinel-2',
@@ -91,13 +91,24 @@ function App() {
       year: 2026,
       volume: 'pp. 2063-2072',
       doi: 'https://doi.org/10.1109/WACV61042.2026.00205',
+      arxiv: 'https://arxiv.org/abs/2601.12636',
       status: 'conference',
       code: '',
       label: 'P1',
     },
     {
-      title:
-        'Open-source deep-learning pipeline for transferable satellite-derived bathymetry (DL_bathy)',
+      title: 'Automated cloud removal and seamless satellite image mosaicking pipeline',
+      authors: 'Hsu, H.-J., Tseng, K.-H., Tsai, F., Liu, C.-L., Lo, C.-C., & Moortgat, J.',
+      journal: 'Journal of Open Source Software',
+      year: 2026,
+      volume: '',
+      doi: '',
+      status: 'in-prep',
+      code: '',
+      label: 'S2',
+    },
+    {
+      title: 'DL_bathy: A deep learning pipeline for satellite-derived bathymetry from Sentinel-2 imagery',
       authors: 'Hsu, H.-J., & Moortgat, J.',
       journal: 'Journal of Open Source Software',
       year: 2026,
@@ -225,7 +236,7 @@ function App() {
     {
       name: 'Presidential Fellowship',
       detail:
-        'Graduate School, The Ohio State University; one year of full support for dissertation research',
+        'Graduate School, The Ohio State University; one year of full support for dissertation research, starting Spring 2027',
       year: '2026',
     },
     {
@@ -558,7 +569,9 @@ function App() {
                   </span>
                 </div>
               ))}
-            <p className="rcv-sub-heading">Under review</p>
+            {publications.some((pub) => pub.status === 'under-review') && (
+              <p className="rcv-sub-heading">Under review</p>
+            )}
             {publications
               .filter((pub) => pub.status === 'under-review')
               .map((pub, i) => (
@@ -589,7 +602,7 @@ function App() {
                   </span>
                 </div>
               ))}
-            <p className="rcv-sub-heading">Peer-reviewed conference paper</p>
+            <p className="rcv-sub-heading">Peer-reviewed conference papers</p>
             {publications
               .filter((pub) => pub.status === 'conference')
               .map((pub, i) => (
@@ -608,7 +621,15 @@ function App() {
                       <>
                         {' '}
                         <a href={pub.doi} target="_blank" rel="noopener noreferrer">
-                          arXiv:2601.12636
+                          {pub.doi.replace('https://doi.org/', 'doi:')}
+                        </a>
+                      </>
+                    )}
+                    {pub.arxiv && (
+                      <>
+                        {' · '}
+                        <a href={pub.arxiv} target="_blank" rel="noopener noreferrer">
+                          {pub.arxiv.replace('https://arxiv.org/abs/', 'arXiv:')}
                         </a>
                       </>
                     )}
@@ -787,7 +808,7 @@ function App() {
               </div>
               <p className="rcv-sub">
                 Computer Science and Engineering graduate students Bhavika Jain, Satyaki Roy
-                Chowdhury, and Aswathnarayan Radhakrishnan: geoai-datacubes [R2], explainable AI for
+                Chowdhury, and Aswathnarayan Radhakrishnan: geoai-datacubes [J4], explainable AI for
                 bathymetry [P1], and a PlanetScope satellite-imagery project in Uganda.
               </p>
               <p className="rcv-sub">
@@ -1146,7 +1167,7 @@ function App() {
         <FadeIn>
           <div className="metrics-bar">
             <div className="metric-item">
-              <span className="metric-value">7</span>
+              <span className="metric-value">8</span>
               <span className="metric-label">{t('metric.publications', lang)}</span>
             </div>
             <div className="metric-item">
@@ -1171,13 +1192,32 @@ function App() {
               <div className="news-item">
                 <span className="news-date">Dec 2026</span>
                 <p>
-                  {'Abstract accepted for '}
+                  {'Presenting a poster at the '}
                   <strong>AGU Fall Meeting</strong>
-                  {' in San Francisco: '}
+                  {' in San Francisco (G11B-4160, Monday 7 December, 8:30–12:00, Moscone South Poster Hall): '}
                   <em>
                     Many views, one seafloor: Physics-informed deep learning for transferable
                     bathymetry
                   </em>
+                  .
+                </p>
+              </div>
+              <div className="news-item">
+                <span className="news-date">Dec 2026</span>
+                <p>
+                  {'Paper published in the '}
+                  <strong>ISPRS Archives</strong>
+                  {' (45th EARSeL Symposium): '}
+                  <a
+                    href="https://doi.org/10.5194/isprs-archives-L-M-1-2026-257-2026"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <em>
+                      Seeing beneath the surface: A loss function ablation study for depth-aware
+                      shallow-water bathymetry
+                    </em>
+                  </a>
                   .
                 </p>
               </div>
@@ -1189,6 +1229,17 @@ function App() {
                   {
                     ' by the Graduate School at The Ohio State University: one year of full support for dissertation research, starting Spring 2027.'
                   }
+                </p>
+              </div>
+              <div className="news-item">
+                <span className="news-date">Nov 2026</span>
+                <p>
+                  <a href="https://doi.org/10.21105/joss.11034" target="_blank" rel="noopener noreferrer">
+                    <strong>geoai-datacubes</strong>
+                  </a>
+                  {', co-developed with Computer Science and Engineering, published in the '}
+                  <em>Journal of Open Source Software</em>
+                  .
                 </p>
               </div>
               <div className="news-item">
