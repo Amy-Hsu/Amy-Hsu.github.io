@@ -165,9 +165,9 @@ function App() {
       date: '13-15 February 2025',
     },
     {
-      authors: 'Hsiao-Jou (Amy) Hsu, K.-H. Tseng, M. Bevis, M. Durand, J. Moortgat',
-      title: 'An Automated Algorithm for Cloud Removal and Seamless Mosaicking of Satellite Images',
-      venue: 'AGU Fall Meeting, San Francisco, USA',
+      authors: 'Hsiao-Jou (Amy) Hsu, K.-H. Tseng, M. Bevis, M. Durand',
+      title: 'An Automatic Cloud Removal and Seamless Mosaicking Algorithm for Satellite Images',
+      venue: 'AGU Fall Meeting, Washington, D.C., USA',
       date: '9-13 December 2024',
     },
     {
@@ -199,8 +199,7 @@ function App() {
       period: '2023 - Present',
       advisor:
         'Advisor: Prof. Joachim Moortgat | Candidacy passed May 2024 | GPA 3.92/4.00 | Expected: Spring 2028',
-      extra:
-        'Dissertation: Trustworthy Depth Maps from Space: Physics-Informed, Explainable AI for Shallow-Water Bathymetry',
+      extra: '',
     },
     {
       degree: 'M.S.',
@@ -1175,7 +1174,7 @@ function App() {
               <span className="metric-label">{t('metric.presentations', lang)}</span>
             </div>
             <div className="metric-item">
-              <span className="metric-value">186</span>
+              <span className="metric-value">188</span>
               <span className="metric-label">{t('metric.citations', lang)}</span>
             </div>
             <div className="metric-item">
