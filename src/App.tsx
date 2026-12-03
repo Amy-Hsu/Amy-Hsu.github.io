@@ -13,6 +13,8 @@ import type { Lang } from './i18n'
 const INTL_FRIENDSHIPS_URL =
   'https://activities.osu.edu/involvement/student-organizations/find-a-student-org/?campus=Columbus&searchType=all&page=1&id=8cf4262a-9b55-4b30-aa4f-b1620924d645'
 const DL_BATHY_URL = 'https://github.com/buckai-observatory/DL_bathy'
+const MOSAICKING_REPO_URL =
+  'https://github.com/buckai-observatory/Automated-Cloud-Removal-and-Seamless-Satellite-Image-Mosaicking-Pipeline'
 const CLOUDPEEL_URL =
   'https://buckai-observatory.org/Automated-Cloud-Removal-and-Seamless-Satellite-Image-Mosaicking-Pipeline/cloudpeel/'
 
@@ -55,7 +57,7 @@ function App() {
       volume: '31, 100387',
       doi: 'https://doi.org/10.1016/j.acags.2026.100387',
       status: 'published',
-      code: 'https://github.com/buckai-observatory',
+      code: MOSAICKING_REPO_URL,
       label: 'J2',
     },
     {
@@ -104,7 +106,7 @@ function App() {
       volume: '',
       doi: '',
       status: 'in-prep',
-      code: '',
+      code: MOSAICKING_REPO_URL,
       label: 'S2',
     },
     {
@@ -115,7 +117,7 @@ function App() {
       volume: '',
       doi: '',
       status: 'in-prep',
-      code: '',
+      code: DL_BATHY_URL,
       label: 'S1',
     },
   ]
@@ -178,10 +180,29 @@ function App() {
       date: '11-20 July 2023',
     },
     {
+      authors: 'K.-H. Tseng, S. J. Giletycz, C.-L. Liu, Hsiao-Jou (Amy) Hsu, S.-P. Chuang',
+      title: 'Observing Multidecadal Changes in Coastal Topography of Svalbard from Satellite Images',
+      venue: 'EGU General Assembly, Vienna, Austria',
+      date: '23-28 April 2023',
+    },
+    {
+      authors: 'K.-H. Tseng, Hsiao-Jou (Amy) Hsu',
+      title: 'Observation of Sea Level near Taiwan by Sentinel-6 SAR Altimeter',
+      venue: 'AGU Fall Meeting, Chicago, IL, USA',
+      date: '12-16 December 2022',
+    },
+    {
       authors: 'K.-H. Tseng, Hsiao-Jou (Amy) Hsu, P.-C. Pan',
       title: 'Coastal Bathymetry Derived from Spaceborne LiDAR and Optical Images',
       venue: '43rd Asian Conference on Remote Sensing (ACRS)',
       date: '2022',
+    },
+    {
+      authors: 'K.-H. Tseng, Hsiao-Jou (Amy) Hsu, Y.-C. Lin',
+      title:
+        'Use of ICESat-2 Laser Altimetry to Estimate Coastal Sea Level and Shallow Water Bathymetry in Dongsha Islands, Taiwan',
+      venue: 'AGU Fall Meeting, San Francisco, CA, USA',
+      date: '9-13 December 2019',
     },
     {
       authors: 'Hsiao-Jou (Amy) Hsu, K.-H. Tseng',
@@ -645,6 +666,14 @@ function App() {
                     {pub.authors} {pub.title}
                     {'. '}
                     <em>{pub.journal}</em>, to be submitted December 2026.
+                    {pub.code && (
+                      <>
+                        {' '}
+                        <a href={pub.code} target="_blank" rel="noopener noreferrer">
+                          Code
+                        </a>
+                      </>
+                    )}
                   </span>
                 </div>
               ))}
@@ -1170,7 +1199,7 @@ function App() {
               <span className="metric-label">{t('metric.publications', lang)}</span>
             </div>
             <div className="metric-item">
-              <span className="metric-value">11</span>
+              <span className="metric-value">14</span>
               <span className="metric-label">{t('metric.presentations', lang)}</span>
             </div>
             <div className="metric-item">
