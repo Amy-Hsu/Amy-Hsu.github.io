@@ -173,7 +173,7 @@ function App() {
       date: '9-13 December 2024',
     },
     {
-      authors: 'Hsiao-Jou (Amy) Hsu, K.-H. Tseng, C.K. Shum',
+      authors: 'Hsiao-Jou (Amy) Hsu, P.-C. Pan, K.-H. Tseng, C.K. Shum',
       title:
         'Shallow Water Navigation Chart in Multiple Island Coastal Regions Derived from ICESat-2 Altimetry and Sentinel-2 Imageries',
       venue: 'IUGG General Assembly, Berlin, Germany',
