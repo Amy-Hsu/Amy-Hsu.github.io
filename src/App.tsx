@@ -1472,6 +1472,30 @@ function App() {
         </FadeIn>
         <Wave />
         <FadeIn>
+          <section id="cloudpeel">
+            <h2 className="section-title">{t('section.cloudpeel', lang)}</h2>
+            <p className="map-subtitle">{t('cloudpeel.intro', lang)}</p>
+            <div className="cloudpeel-frame-wrapper">
+              <iframe
+                key={lang}
+                src={`${CLOUDPEEL_URL}?embed=1#r=taipei&lang=${lang}`}
+                title="CloudPeel: cloud-free satellite mosaic explorer"
+                loading="lazy"
+                className="cloudpeel-frame"
+              />
+            </div>
+            <a
+              href={`${CLOUDPEEL_URL}#r=taipei&lang=${lang}`}
+              className="pub-code-link research-link cloudpeel-open"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('cloudpeel.open', lang)}
+            </a>
+          </section>
+        </FadeIn>
+        <Wave />
+        <FadeIn>
           <StudyAreaMap darkMode={darkMode} />
         </FadeIn>
         <Wave color="var(--accent)" />

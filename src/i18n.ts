@@ -99,6 +99,18 @@ The Ohio State University`,
     en: 'Study Areas',
     zh: '研究區域',
   },
+  'section.cloudpeel': {
+    en: 'CloudPeel Explorer',
+    zh: 'CloudPeel 去雲鑲嵌瀏覽器',
+  },
+  'cloudpeel.intro': {
+    en: 'Satellite mosaics with clouds filled in by our automated cloud-removal and mosaicking pipeline. Drag the divider to compare before and after, or pick another region from the menu.',
+    zh: '由我們的自動去雲與鑲嵌流程填補雲遮區域的衛星鑲嵌影像。拖曳分隔線可比較處理前後，也可從選單切換其他區域。',
+  },
+  'cloudpeel.open': {
+    en: 'Open the full explorer ↗',
+    zh: '開啟完整版瀏覽器 ↗',
+  },
   'section.publications': {
     en: 'Publications',
     zh: '發表論文',

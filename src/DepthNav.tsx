@@ -29,6 +29,11 @@ const DEPTH_SECTIONS: { id: string; label: string; depth: number }[] = [
     depth: 7,
   },
   {
+    id: 'cloudpeel',
+    label: 'CloudPeel',
+    depth: 8,
+  },
+  {
     id: 'study-areas',
     label: 'Study Areas',
     depth: 9,
