@@ -665,7 +665,7 @@ function App() {
                   <span>
                     {pub.authors} {pub.title}
                     {'. '}
-                    <em>{pub.journal}</em>, to be submitted December 2026.
+                    <em>{pub.journal}</em>.
                     {pub.code && (
                       <>
                         {' '}
